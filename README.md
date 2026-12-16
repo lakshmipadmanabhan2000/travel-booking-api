@@ -9,15 +9,25 @@ A travel booking REST API built with Java and Spring Boot. This is a personal le
 - Search by destination, with an optional maximum price
 - Error responses for missing (404) and duplicate (409) trips
 
-Trips are stored in memory, so changes are lost when the app restarts.
+Trips are stored in PostgreSQL.
 
 ## Tech stack
 
-Java 17, Spring Boot 4, Maven
+Java 17, Spring Boot 4, Spring Data JPA, PostgreSQL, Maven
 
 ## Run it
 
-You need JDK 17 or later.
+You need JDK 17 or later and a PostgreSQL server on `localhost:5432`.
+
+Create the database:
+
+```bash
+psql -d postgres -c "CREATE DATABASE travel;"
+```
+
+The app logs in with your operating system username and no password. To use another account, set the `DB_USER` and `DB_PASSWORD` environment variables.
+
+Then start the app:
 
 ```bash
 ./mvnw spring-boot:run
@@ -51,7 +61,7 @@ curl -i -X POST http://localhost:8080/trips \
 
 ## Roadmap
 
-- [ ] Store data in PostgreSQL
+- [x] Store trips in PostgreSQL
 - [ ] Bookings and cancellation
 - [ ] Validation and tests
 - [ ] Login with JWT

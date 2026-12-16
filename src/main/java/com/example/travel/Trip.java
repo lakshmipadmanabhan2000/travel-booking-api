@@ -1,9 +1,16 @@
 package com.example.travel;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Trip implements Comparable<Trip> {
-    private final int id;
+    @Id
+    private int id;
     private String destination;
     private double price;
+
+    protected Trip() {}
 
     public Trip(int id, String destination, double price) {
         this.id = id;
